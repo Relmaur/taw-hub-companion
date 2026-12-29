@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Adds the publish routes' signing vectors (ADR-0006) to
+ * Adds the publish and cache routes' signing vectors (ADR-0006, ADR-0007) to
  * tests/fixtures/hub-signing-vectors.json, signed with the fixture's own test
  * keys; every vector already there stays byte for byte (they came from the
  * archived taw-hub's generator). Run it again after changing the list below,
@@ -33,6 +33,7 @@ $new = [
     ['put_publish_media_ed25519', 'PUT', '/wp-json/taw-hub/v1/content/publish/0123456789abcdef/media', 1788134470, 'b2c3d4e5f60718293a4b5c6d7e8f90a1', $binary],
     ['post_publish_apply_ed25519', 'POST', '/wp-json/taw-hub/v1/content/publish/0123456789abcdef/apply', 1788134480, 'c3d4e5f60718293a4b5c6d7e8f90a1b2',
         '{"token":"' . str_repeat('5f', 16) . '","approved":[{"key":"post:page:about","hash":"' . str_repeat('cd', 32) . '"}],"keep":{"post:page:about":["fields.subtitle"]},"take":{}}'],
+    ['post_cache_purge_ed25519', 'POST', '/wp-json/taw-hub/v1/cache/purge', 1788134490, 'd4e5f60718293a4b5c6d7e8f90a1b2c3', '{}'],
 ];
 
 $names = array_column($new, 0);

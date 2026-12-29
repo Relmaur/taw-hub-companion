@@ -97,6 +97,7 @@ the release zip, or `git pull` a checkout), and it self-maintains after that.
 | `POST` | `/framework/sync` | `{ "dry_run": bool }` | the `php bin/taw sync --json` report verbatim |
 | `POST` | `/taw` | `{ "command": string, "args": string[] }` | `{ exit_code, stdout, stderr }` — allow-listed commands only |
 | `POST` | `/keys/rotate` | — | `{ "public_key": "<base64>" }` — new keypair, same key id |
+| `POST` | `/cache/purge` | — | `{ purged: [names], failed: { name: why } }`: the whole site's page caches, cleared in every layer found (0.5.1+, ADR-0007) |
 | `POST` | `/content/publish/plan` | a change-set with its base (taw/core 1.98) | `{ publish_id, token, expires_at, plan, media: { needed: [...] }, limits }`: the field-level plan, the files this site lacks, a one-time token (0.5.0+) |
 | `PUT` | `/content/publish/{id}/media` | one file's raw bytes (`application/octet-stream`) | `{ staged: { file, sha256, bytes }, remaining }` |
 | `POST` | `/content/publish/{id}/apply` | `{ token, approved: [{key, hash}], keep: {…}, take: {…} }` | `{ report, applied }`: taw/core's import report (journal, rollback path) |
@@ -193,6 +194,19 @@ not reinvent the per-site sync logic.
 to `bin/taw` and can't run. `/health` (which reports `"exec_available": false`) and `/logs`
 work everywhere; they never spawn a subprocess. Run framework sync via the theme's own
 `framework-sync.yml` GitHub Action on those hosts.
+
+### Clearing the page caches (0.5.1, ADR-0007)
+
+A page cached before a deploy keeps showing the old site. `POST /cache/purge` clears the whole site's page caches,
+in every layer it finds: Hummingbird, LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache,
+SiteGround's, and WPMU DEV hosting's static cache. It takes no parameters and never flushes the object cache.
+`purged` and `failed` both empty means it found no page cache it knows. For another layer, such as a CDN:
+
+```php
+add_filter('taw_hub_companion_cache_layers', fn (array $layers) => $layers + ['my-cdn' => fn () => my_cdn_purge()]);
+```
+
+An exception counts as failed, with its message in the answer.
 
 ### Publishing content (0.5.0, ADR-0006)
 
