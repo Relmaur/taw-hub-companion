@@ -1,6 +1,6 @@
 # ADR 0007: a signed route that clears the site's page caches
 
-- **Status:** Accepted (accepted when the owner releases 0.5.1)
+- **Status:** Accepted
 - **Date:** 2026-12-28
 - **Deciders:** the owner; TAW umbrella session (author)
 - **Tags:** companion-plugin, cache, deploy, security
