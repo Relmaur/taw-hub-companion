@@ -297,6 +297,28 @@
                 "X-Taw-Hub-Signature": "5jmwIkySJbpo+genqqGjz6IGBjyVGxBX7ZaSdVDRvmdqjQ/QO5L+1ClEbHO92SGZMz0SCMn72Epf+isOFeo2DA=="
             },
             "expect": "valid"
+        },
+        {
+            "name": "post_cache_purge_ed25519",
+            "algo": "ed25519",
+            "key_id": "hub-local",
+            "method": "POST",
+            "path": "/wp-json/taw-hub/v1/cache/purge",
+            "timestamp": 1788134490,
+            "nonce": "d4e5f60718293a4b5c6d7e8f90a1b2c3",
+            "body": "{}",
+            "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "canonical_string": "TAW-HUB-v1\nPOST\n/wp-json/taw-hub/v1/cache/purge\n1788134490\nd4e5f60718293a4b5c6d7e8f90a1b2c3\n44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "key_b64": "GX9rI+FshTLGq8g4+s1ep4m+DHaykgM0A5v6iz02jWE=",
+            "signature_b64": "fu8QRndLL9ASjECjlMyzZLnoxd2Eb2YLI2xe6rJPTB0Pawzurec7FQs3qcvNd85ZiMRMClOThmmogGTTfNE9Cg==",
+            "headers": {
+                "X-Taw-Hub-Algo": "ed25519",
+                "X-Taw-Hub-Key-Id": "hub-local",
+                "X-Taw-Hub-Timestamp": "1788134490",
+                "X-Taw-Hub-Nonce": "d4e5f60718293a4b5c6d7e8f90a1b2c3",
+                "X-Taw-Hub-Signature": "fu8QRndLL9ASjECjlMyzZLnoxd2Eb2YLI2xe6rJPTB0Pawzurec7FQs3qcvNd85ZiMRMClOThmmogGTTfNE9Cg=="
+            },
+            "expect": "valid"
         }
     ]
 }

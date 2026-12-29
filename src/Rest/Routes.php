@@ -24,6 +24,7 @@ if (!defined('ABSPATH')) {
  *   POST /framework/sync   {"dry_run": bool}
  *   POST /taw              {"command": string, "args": string[]}
  *   POST /keys/rotate
+ *   POST /cache/purge   (ADR-0007)
  *   POST /content/publish/plan, PUT /content/publish/{id}/media, POST /content/publish/{id}/apply,
  *   GET  /content/publish/journals, POST /content/publish/undo   (ADR-0006; off unless the theme enables it)
  */
@@ -41,6 +42,7 @@ final class Routes
         private TawController $taw,
         private KeysController $keys,
         private PublishController $publish,
+        private CacheController $cache,
     ) {
     }
 
@@ -100,6 +102,12 @@ final class Routes
         register_rest_route($ns, '/keys/rotate', [
             'methods'             => 'POST',
             'callback'            => [$this->keys, 'handle'],
+            'permission_callback' => $guard,
+        ]);
+
+        register_rest_route($ns, '/cache/purge', [
+            'methods'             => 'POST',
+            'callback'            => [$this->cache, 'purge'],
             'permission_callback' => $guard,
         ]);
 

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace TAW\HubCompanion;
 
+use TAW\HubCompanion\Cache\CachePurge;
 use TAW\HubCompanion\Cli\CommandAllowlist;
 use TAW\HubCompanion\Cli\TawRunner;
 use TAW\HubCompanion\Http\ResponseSigning;
 use TAW\HubCompanion\Http\SignatureGuard;
 use TAW\HubCompanion\Keys\SiteKeypair;
+use TAW\HubCompanion\Rest\CacheController;
 use TAW\HubCompanion\Rest\ChecksumsController;
 use TAW\HubCompanion\Rest\ContentController;
 use TAW\HubCompanion\Rest\FrameworkSyncController;
@@ -94,6 +96,7 @@ final class Plugin
             new TawController($runner),
             new KeysController($keypair),
             new PublishController($config, new PublishReport()),
+            new CacheController(new CachePurge()),
         );
         add_action('rest_api_init', [$routes, 'register']);
 
